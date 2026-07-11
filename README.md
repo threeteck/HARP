@@ -9,6 +9,16 @@ HARP is designed to replace a fixed randomized Hadamard mixing stage with a lear
 
 Both integrations share the same high-level idea: set the backend's incoherence processor to `harp` instead of the original fixed Hadamard/RHT processor, fit HARP during calibration, and then export/evaluate the resulting quantized model using the backend's usual flow.
 
+## What does HARP change?
+
+<p align="center">
+  <img src="assets/harp_mechanism_overview.png" alt="RHT versus HARP diagnostics for Llama-2-7B at 2 bits" width="100%">
+</p>
+
+<p align="center"><em>
+Mechanistic comparison for Llama-2-7B at 2 bits. The top row focuses on the layer-0 output projection: HARP moves 8-dimensional source blocks toward the E8P codebook's representable norm range, lowers per-block distortion, and places less residual error on high-curvature channels. The lower-left panel summarizes all 128 quantized matrices, where HARP reduces the Hessian-weighted proxy error in 123 cases; the lower-right panel shows the same saturation-tail reduction on a layer-1 up projection. Together, these diagnostics indicate that HARP improves quantization through codebook-specific alignment and curvature-aware error placement, rather than only through generic distribution flattening.
+</em></p>
+
 ---
 
 ## Repository layout
